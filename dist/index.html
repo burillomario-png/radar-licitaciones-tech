@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Explora, compara y guarda expedientes en este prototipo privado de licitaciones tecnológicas.">
+  <title>Radar de Licitaciones</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#explorar">
+        <span class="brand-mark" data-icon="radar" aria-hidden="true"></span>
+        <span><strong>Radar</strong><small>Licitaciones tecnológicas</small></span>
+      </a>
+      <nav class="navigation" aria-label="Navegación principal">
+        <a href="#explorar" data-view="explorar"><span data-icon="search" aria-hidden="true"></span>Explorar</a>
+        <a href="#guardadas" data-view="guardadas"><span data-icon="bookmark" aria-hidden="true"></span>Guardadas<span class="nav-count" id="saved-count" hidden></span></a>
+        <a href="#comparar" data-view="comparar"><span data-icon="compare" aria-hidden="true"></span>Comparar<span class="nav-count" id="compare-count" hidden></span></a>
+      </nav>
+      <div class="rail-note">
+        <span data-icon="device" aria-hidden="true"></span>
+        <div><strong>Selección local</strong><small>Tus guardadas se conservan en este navegador.</small></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="crumb"><span>Radar</span><span class="crumb-divider" aria-hidden="true">/</span><strong id="active-view">Explorar</strong></div>
+        <span class="private"><span data-icon="lock" aria-hidden="true"></span>Espacio privado</span>
+      </header>
+      <main id="main">
+        <section class="view" id="explorar" aria-labelledby="explore-title">
+          <div class="page-heading">
+            <div><h1 id="explore-title" tabindex="-1">Explorar licitaciones</h1><p>Desarrollo web, software e IA por debajo de 70.000 € sin IVA.</p></div>
+            <a class="button button-main" href="#comparar"><span data-icon="compare" aria-hidden="true"></span>Comparar <span class="button-count" id="compare-action-count" hidden></span></a>
+          </div>
+          <div class="demo-banner">
+            <span class="demo-icon" data-icon="flask" aria-hidden="true"></span>
+            <div><strong>Datos de demostración</strong><p>Expedientes y plazos ficticios inspirados en la prueba técnica.</p></div>
+            <span class="demo-date">Simulación · <time datetime="2026-12-05">5 dic 2026</time></span>
+          </div>
+          <div class="metrics" aria-label="Resumen del catálogo simulado">
+            <button type="button" class="metric" data-deadline-filter="open">
+              <span class="metric-icon" data-icon="file" aria-hidden="true"></span>
+              <span class="metric-content"><span>Abiertas en la demo</span><strong id="metric-open">0</strong></span>
+            </button>
+            <button type="button" class="metric metric-amber" data-deadline-filter="soon">
+              <span class="metric-icon" data-icon="clock" aria-hidden="true"></span>
+              <span class="metric-content"><span>Cierran en 7 días</span><strong id="metric-soon">0</strong></span>
+            </button>
+            <a class="metric metric-violet" href="#guardadas">
+              <span class="metric-icon" data-icon="bookmark" aria-hidden="true"></span>
+              <span class="metric-content"><span>Guardadas</span><strong id="metric-saved">0</strong></span>
+            </a>
+          </div>
+          <section class="panel" id="catalog" aria-labelledby="catalog-title">
+            <div class="panel-heading">
+              <div><h2 id="catalog-title">Catálogo</h2><p id="result-count" role="status"></p></div>
+              <label class="sort-label">Ordenar por
+                <select id="sort">
+                  <option value="closing">Cierre más próximo</option>
+                  <option value="high">Mayor presupuesto</option>
+                  <option value="low">Menor presupuesto</option>
+                </select>
+              </label>
+            </div>
+            <form class="filters" id="filters" aria-label="Filtros de licitaciones">
+              <label class="search-field filter-field"><span>Buscar</span><span class="search-input"><span data-icon="search" aria-hidden="true"></span><input id="query" type="search" placeholder="Objeto, organismo o expediente" autocomplete="off"></span></label>
+              <label class="filter-field"><span>Categoría</span><select id="category"><option value="">Todas</option><option value="web">Desarrollo web</option><option value="software">Software</option><option value="ia">Inteligencia artificial</option></select></label>
+              <label class="filter-field"><span>Presupuesto sin IVA</span><select id="budget"><option value="">Todos los importes</option><option value="low">Menos de 25.000 €</option><option value="middle">25.000 € a &lt; 50.000 €</option><option value="high">50.000 € a &lt; 70.000 €</option></select></label>
+              <label class="filter-field"><span>Plazo</span><select id="deadline"><option value="">Todos</option><option value="open">Abiertas</option><option value="soon">Cierran en 7 días</option><option value="closed">Cerradas</option></select></label>
+              <button id="reset-filters" type="button" class="icon-button reset" title="Limpiar filtros" aria-label="Limpiar filtros" disabled><span data-icon="reset" aria-hidden="true"></span></button>
+            </form>
+            <div id="explore-results"></div>
+            <div class="panel-footer"><span data-icon="compare" aria-hidden="true"></span><span>Marca entre 2 y 3 expedientes para compararlos.</span></div>
+          </section>
+        </section>
+
+        <section class="view" id="guardadas" aria-labelledby="saved-title" hidden>
+          <div class="page-heading">
+            <div><h1 id="saved-title" tabindex="-1">Licitaciones guardadas</h1><p>Revisa en este navegador los expedientes que has marcado.</p></div>
+            <a class="button button-main" href="#comparar"><span data-icon="compare" aria-hidden="true"></span>Comparar</a>
+          </div>
+          <section class="panel" aria-labelledby="selection-title">
+            <div class="panel-heading"><div><h2 id="selection-title">Tu selección <span class="inline-demo">Demostración</span></h2><p id="saved-summary"></p></div></div>
+            <div id="saved-results"></div>
+          </section>
+        </section>
+
+        <section class="view" id="comparar" aria-labelledby="comparison-title" hidden>
+          <div class="page-heading">
+            <div><h1 id="comparison-title" tabindex="-1">Comparar licitaciones</h1><p>Contrasta el objeto, el importe y el pago, el baremo y el cierre.</p></div>
+            <a class="button button-secondary" href="#explorar"><span data-icon="search" aria-hidden="true"></span>Explorar catálogo</a>
+          </div>
+          <section class="panel" aria-labelledby="comparison-panel-title">
+            <div class="panel-heading">
+              <div><h2 id="comparison-panel-title">Expedientes seleccionados <span class="inline-demo">Demostración</span></h2><p id="comparison-summary"></p></div>
+              <button type="button" class="button button-secondary" data-action="clear-compare" id="clear-compare" hidden>Vaciar comparador</button>
+            </div>
+            <div id="comparison-results"></div>
+          </section>
+        </section>
+
+        <p id="storage-message" class="storage-message" role="status" hidden></p>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-body">
+      <button type="button" class="icon-button dialog-close" title="Cerrar ficha" aria-label="Cerrar ficha" data-action="close-detail" autofocus><span data-icon="close" aria-hidden="true"></span></button>
+      <div id="detail-content"></div>
+    </div>
+  </dialog>
+  <div id="notice" class="notice" role="status"></div>
+</body>
+</html>
